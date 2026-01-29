@@ -1,6 +1,8 @@
 import pygame
 import random
 
+import utils.transport
+import utils.session
 #general setup
 pygame.init()
 w,h = 1280,720

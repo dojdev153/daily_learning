@@ -2,100 +2,49 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "type": "java",
-      "name": "Person$BankingApp",
+      "name": "Debug SST",
+      "type": "node",
       "request": "launch",
-      "mainClass": "DAY_18.Person$BankingApp",
-      "projectName": "daily_learning_9916285a"
+      "runtimeExecutable": "${workspaceRoot}/node_modules/.bin/sst",
+      "runtimeArgs": ["dev", "--increase-timeout"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      // sourceMapRenames helps with the loading spinner when debugging and viewing local variables
+      "sourceMapRenames": false,
+      "env": {
+        "AWS_PROFILE": "flo-ct-flo360"
+      }
     },
     {
-      "type": "java",
-      "name": "AirlineDemo",
+      "name": "Debug Tests - Unit",
+      "type": "node",
       "request": "launch",
-      "mainClass": "AirlineDemo",
-      "projectName": "daily_learning_9916285a"
+      "runtimeExecutable": "${workspaceRoot}/node_modules/.bin/sst",
+      "runtimeArgs": ["bind", "yarn", "\"jest\"", "\"--watch\"", "\"--config\"", "\"./jest.unit.config.cjs\"", "\"${input:scopeTestsFileName}\""],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "AWS_PROFILE": "flo-ct-flo360"
+      },
     },
     {
-      "type": "java",
-      "name": "Exceptionfile",
+      "name": "Debug Tests - E2E",
+      "type": "node",
       "request": "launch",
-      "mainClass": "DAY_14.Exceptionfile",
-      "projectName": "daily_learning_9916285a"
+      "runtimeExecutable": "${workspaceRoot}/node_modules/.bin/sst",
+      "runtimeArgs": ["bind", "yarn", "\"vitest\"", "\"--config\"", "\"./vitest.e2e.config.ts\"", "\"${input:scopeTestsFileName}\""],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "AWS_PROFILE": "flo-ct-flo360"
+      },
     },
+  ],
+  "inputs": [
     {
-      "type": "java",
-      "name": "ExceptionMain",
-      "request": "launch",
-      "mainClass": "DAY_14.JAVA_exceptions.ExceptionMain",
-      "projectName": "daily_learning_9916285a"
-    },
-    {
-      "type": "java",
-      "name": "ExceptionMain",
-      "request": "launch",
-      "mainClass": "ExceptionMain",
-      "projectName": "daily_learning_9916285a"
-    },
-    {
-      "type": "java",
-      "name": "Exception",
-      "request": "launch",
-      "mainClass": "Exception",
-      "projectName": "daily_learning_9916285a"
-    },
-    {
-      "type": "java",
-      "name": "AirlineDemo",
-      "request": "launch",
-      "mainClass": "DAY_13.AirlineDemo",
-      "projectName": "daily_learning_9916285a"
-    },
-    {
-      "type": "java",
-      "name": "LibraryDemo",
-      "request": "launch",
-      "mainClass": "DAY_09.LIBRARY.LibraryDemo",
-      "projectName": "daily_learning_9916285a"
-    },
-    {
-      "type": "java",
-      "name": "Library",
-      "request": "launch",
-      "mainClass": "DAY_09.LIBRARY.Library",
-      "projectName": "daily_learning_9916285a"
-    },
-    {
-      "type": "java",
-      "name": "Bank",
-      "request": "launch",
-      "mainClass": "DAY_09.Bank",
-      "projectName": "daily_learning_9916285a"
-    },
-    {
-      "type": "java",
-      "name": "Abstraction",
-      "request": "launch",
-      "mainClass": "Abstraction",
-      "projectName": "daily_learning_9916285a"
-    },
-    {
-      "name": "C/C++ Runner: Debug Session",
-      "type": "cppdbg",
-      "request": "launch",
-      "args": [],
-      "stopAtEntry": false,
-      "externalConsole": true,
-      "cwd": "d:/NOTES/mine/daily_learning/daily_learning/DAY_03/C++",
-      "program": "d:/NOTES/mine/daily_learning/daily_learning/DAY_03/C++/build/Debug/outDebug",
-      "MIMode": "gdb",
-      "miDebuggerPath": "gdb",
-      "setupCommands": [
-        {
-          "description": "Enable pretty-printing for gdb",
-          "text": "-enable-pretty-printing",
-          "ignoreFailures": true
-        }
-      ]
+      "id": "scopeTestsFileName",
+      "type": "promptString",
+      "description": "Partial file name to scope test debugging to. ex. arena. Leave blank to run all tests.",
     }
   ]
 }
